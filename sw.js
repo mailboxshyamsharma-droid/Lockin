@@ -1,5 +1,5 @@
 /* Lets Lock in open without internet: the app's own files are kept here and refreshed quietly. */
-const NAME = 'lock-in-1.2-96e5f8a4', READER = 'lockin-ocr-1', FILES = ['./', 'index.html', 'manifest.json', 'icon.png'];
+const NAME = 'lock-in-1.2.1-ceb85875', READER = 'lockin-ocr-1', FILES = ['./', 'index.html', 'manifest.json', 'icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(NAME).then((c) => Promise.all(FILES.map((f) => fetch(f, { cache: 'reload' }).then((r) => { if (r.ok) return c.put(f, r); }).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('lock-in-') && x !== NAME).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
